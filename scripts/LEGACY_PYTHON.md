@@ -1,0 +1,1 @@
+Python bot (`bot/`) deprecated — use Node.js bot: `npm run start`.

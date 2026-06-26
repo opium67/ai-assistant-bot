@@ -1,0 +1,46 @@
+{
+  "name": "ai-assistant-bot",
+  "version": "1.0.0",
+  "description": "Personal AI assistant Telegram bot powered by Grok",
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-sqlite --watch --import tsx src/index.ts",
+    "start": "node --experimental-sqlite --import tsx src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "bg:start": "pm2 start ecosystem.config.cjs",
+    "bg:stop": "pm2 stop ai-assistant-bot",
+    "bg:restart": "pm2 restart ai-assistant-bot",
+    "bg:status": "pm2 status",
+    "bg:logs": "pm2 logs ai-assistant-bot --lines 50",
+    "bg:save": "pm2 save",
+    "bg:autostart": "powershell -ExecutionPolicy Bypass -File scripts/install-autostart.ps1",
+    "win:start": "powershell -ExecutionPolicy Bypass -File scripts/start-bot.ps1",
+    "win:stop": "powershell -ExecutionPolicy Bypass -File scripts/stop-bot.ps1",
+    "win:watchdog": "powershell -ExecutionPolicy Bypass -File scripts/watchdog.ps1",
+    "win:status": "powershell -ExecutionPolicy Bypass -File scripts/status.ps1",
+    "win:report": "powershell -ExecutionPolicy Bypass -File scripts/report.ps1",
+    "win:install": "powershell -ExecutionPolicy Bypass -File scripts/install-watchdog.ps1",
+    "win:repair": "powershell -ExecutionPolicy Bypass -File scripts/repair-bot.ps1",
+    "seed:people": "node --experimental-sqlite --import tsx scripts/seed-people.ts",
+    "seed:all": "node --experimental-sqlite --import tsx scripts/seed-all.ts",
+    "win:logs": "powershell -ExecutionPolicy Bypass -File scripts/logs.ps1",
+    "win:grok": "powershell -ExecutionPolicy Bypass -File scripts/start-grok-wt.ps1",
+    "python:setup": "echo DEPRECATED: Python bot removed. Use npm run start",
+    "python:start": "echo DEPRECATED: Python bot removed. Use npm run start",
+    "python:dev": "echo DEPRECATED: Python bot removed. Use npm run dev"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "grammy": "^1.35.0",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/node-cron": "^3.0.11",
+    "pm2": "^5.4.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
